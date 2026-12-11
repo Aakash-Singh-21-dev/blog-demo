@@ -27,3 +27,11 @@ export function logout() {
 export function checkSession() {
   return request('check_session.php')
 }
+
+export function getPosts() {
+  return request('get_posts.php')
+}
+
+export function getPost(id) {
+  return request(`get_post.php?id=${id}`)
+}

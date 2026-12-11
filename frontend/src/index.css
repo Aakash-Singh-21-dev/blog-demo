@@ -136,3 +136,61 @@ h1 {
   margin-left: 8px;
   font-size: 15px;
 }
+
+/* ---------- Posts ---------- */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 30px 40px;
+}
+
+.container h1 {
+  padding: 0;
+}
+
+.post-card {
+  background: white;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.post-card h2 {
+  margin: 0 0 6px;
+}
+
+.post-meta {
+  color: #777;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.read-more {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.post-full {
+  background: white;
+  padding: 10px 30px 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.post-content {
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.status {
+  color: #666;
+}
