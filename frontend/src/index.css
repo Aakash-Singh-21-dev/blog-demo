@@ -1,13 +1,25 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+  background: #f5f6f8;
 }
 
+h1 {
+  padding: 0 30px;
+}
+
+/* ---------- Navbar ---------- */
 .navbar {
   display: flex;
-  gap: 20px;
-  padding: 15px 30px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
   background: #222;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
 }
 
 .navbar a {
@@ -15,6 +27,112 @@ body {
   text-decoration: none;
 }
 
-h1 {
-  padding: 0 30px;
+.icon-btn {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.dropdown-wrap {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  min-width: 160px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  padding: 8px;
+  z-index: 10;
+}
+
+.dropdown-name {
+  margin: 6px 8px 10px;
+  color: #333;
+  font-size: 14px;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 8px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #f3f3f3;
+}
+
+/* ---------- Forms ---------- */
+.form-card {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px 30px 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h1 {
+  padding: 0;
+}
+
+.form-card label {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 14px;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.form-card button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 11px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-card button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.error-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fdecea;
+  color: #b3261e;
+  border: 1px solid #f5c2c0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.icon-label {
+  margin-left: 8px;
+  font-size: 15px;
 }
