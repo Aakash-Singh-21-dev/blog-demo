@@ -194,3 +194,35 @@ h1 {
 .status {
   color: #666;
 }
+
+/* ---------- Contact ---------- */
+.info-card {
+  background: white;
+  padding: 5px 25px 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.container .form-card {
+  max-width: none;
+  margin: 20px 0 0;
+}
+
+.form-card h2 {
+  margin-top: 10px;
+}
+
+.form-card textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.success-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #b7dfb9;
+  border-radius: 6px;
+  font-size: 14px;
+}
