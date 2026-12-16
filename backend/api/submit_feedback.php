@@ -1,6 +1,7 @@
 <?php
 header('Content-Type: application/json');
 require __DIR__ . '/../config/db.php';
+require __DIR__ . '/../helpers/validate.php';
 
 // Only accept POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -21,9 +22,15 @@ if ($name === '' || $email === '' || $message === '') {
     exit;
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+// if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+//     http_response_code(400);
+//     echo json_encode(['success' => false, 'message' => 'Please enter a valid email address']);
+//     exit;
+// }
+
+if (!is_valid_email($email)) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Please enter a valid email address']);
+    echo json_encode(['success' => false, 'message' => 'Please enter a real email address']);
     exit;
 }
 
