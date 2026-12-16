@@ -1,7 +1,7 @@
 <?php
+session_start();
 header('Content-Type: application/json');
 require __DIR__ . '/../config/db.php';
-require __DIR__ . '/../helpers/validate.php';
 
 // Only accept POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -10,27 +10,26 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$data    = json_decode(file_get_contents('php://input'), true);
-$name    = trim($data['name'] ?? '');
-$email   = trim($data['email'] ?? '');
-$message = trim($data['message'] ?? '');
-
-// Validation
-if ($name === '' || $email === '' || $message === '') {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Please fill in all fields']);
+// Only logged-in users can send feedback
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Please log in to send feedback',
+        'login_required' => true
+    ]);
     exit;
 }
 
-// if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-//     http_response_code(400);
-//     echo json_encode(['success' => false, 'message' => 'Please enter a valid email address']);
-//     exit;
-// }
+$data    = json_decode(file_get_contents('php://input'), true);
+$name    = trim($data['name'] ?? '');
+$message = trim($data['message'] ?? '');
+$email   = $_SESSION['user_email'];   // always from the session, never from the form
 
-if (!is_valid_email($email)) {
+// Validation
+if ($name === '' || $message === '') {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Please enter a real email address']);
+    echo json_encode(['success' => false, 'message' => 'Please fill in all fields']);
     exit;
 }
 

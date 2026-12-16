@@ -1,39 +1,71 @@
-import { useState } from 'react'
-import { submitFeedback } from '../services/api'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { submitFeedback } from "../services/api";
+import { saveDraft, loadDraft, clearDraft } from "../utils/feedbackDraft";
+import Message from "../components/Message";
 
 function Contact() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
-  const [submitting, setSubmitting] = useState(false)
+  const { user, loading, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const [nameEdit, setNameEdit] = useState(null); // null = user hasn't typed a name
+  const [emailTyped, setEmailTyped] = useState(""); // only used when logged out
+  const [message, setMessage] = useState(loadDraft); // restores a saved draft, if any
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Logged in: name from the session (editable), email from the session (locked)
+  // Logged out: whatever the visitor types
+  const name = nameEdit ?? (user ? user.name : "");
+  const email = user ? user.email : emailTyped;
 
   async function handleSubmit(e) {
-    e.preventDefault()
-    setError('')
-    setSuccess('')
+    e.preventDefault();
+    setError("");
+    setSuccess("");
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('Please fill in all fields')
-      return
+    if (!name.trim() || !email.trim()) {
+      setError("Please fill in all fields");
+      return;
     }
+
     if (message.trim().length < 10) {
-      setError('Message must be at least 10 characters')
-      return
+      setError("Message must be at least 10 characters");
+      return;
     }
 
-    setSubmitting(true)
-    const data = await submitFeedback(name.trim(), email.trim(), message.trim())
-    setSubmitting(false)
+    // Not logged in: save ONLY the message, then go to the login page
+    if (!user) {
+      saveDraft(message);
+      navigate("/login", {
+        state: {
+          from: "/contact",
+          notice:
+            "Please log in to send your feedback. Your message has been saved.",
+        },
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    const data = await submitFeedback(name.trim(), message.trim());
+    setSubmitting(false);
 
     if (data.success) {
-      setSuccess(data.message)
-      setName('')
-      setEmail('')
-      setMessage('')
+      setSuccess(data.message);
+      clearDraft();
+      setMessage("");
+      setNameEdit(null);
+    } else if (data.login_required) {
+      // The server says the session has ended
+      await logout();
+      setError(
+        "Your session has expired. Please log in again, then send your message.",
+      );
     } else {
-      setError(data.message)
+      setError(data.message);
     }
   }
 
@@ -43,17 +75,39 @@ function Contact() {
 
       <div className="info-card">
         <p>
-          Have a question, suggestion or just want to say hello? We'd love to hear from you. Reach us using the details below, or send us your feedback with the form.
+          Have a question, suggestion or just want to say hello? We'd love to
+          hear from you. Reach us using the details below, or send us your
+          feedback with the form.
         </p>
-        <p><strong>Email:</strong> contact@blog.com</p>
-        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p>
+          <strong>Email:</strong> contact@blog.com
+        </p>
+        <p>
+          <strong>Phone:</strong> +91 98765 43210
+        </p>
       </div>
 
       <div className="form-card">
         <h2>Send us feedback</h2>
 
-        {error && <div className="error-box">{error}</div>}
-        {success && <div className="success-box">{success}</div>}
+        {!user && !loading && (
+          <p className="hint">
+            You'll be asked to log in when you send. Your message will be saved,
+            and your name and email will be filled in from your account
+            afterwards.
+          </p>
+        )}
+
+        {error && (
+          <Message type="error" onClose={() => setError("")}>
+            {error}
+          </Message>
+        )}
+        {success && (
+          <Message type="success" onClose={() => setSuccess("")}>
+            {success}
+          </Message>
+        )}
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="name">Name</label>
@@ -61,7 +115,7 @@ function Contact() {
             id="name"
             type="text"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setNameEdit(e.target.value)}
             placeholder="Your name"
           />
 
@@ -70,7 +124,8 @@ function Contact() {
             id="email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => setEmailTyped(e.target.value)}
+            disabled={!!user}
             placeholder="you@example.com"
           />
 
@@ -83,13 +138,13 @@ function Contact() {
             placeholder="Write your feedback here..."
           />
 
-          <button type="submit" disabled={submitting}>
-            {submitting ? 'Sending...' : 'Send Feedback'}
+          <button type="submit" disabled={submitting || loading}>
+            {submitting ? "Sending..." : "Send Feedback"}
           </button>
         </form>
       </div>
     </div>
-  )
+  );
 }
 
-export default Contact
+export default Contact;

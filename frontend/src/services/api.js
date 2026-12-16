@@ -36,9 +36,9 @@ export function getPost(id) {
   return request(`get_post.php?id=${id}`)
 }
 
-export function submitFeedback(name, email, message) {
+export function submitFeedback(name, message) {
   return request('submit_feedback.php', {
     method: 'POST',
-    body: JSON.stringify({ name, email, message }),
+    body: JSON.stringify({ name, message }),
   })
 }

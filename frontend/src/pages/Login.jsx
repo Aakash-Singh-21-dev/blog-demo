@@ -1,44 +1,57 @@
-import { useState } from 'react'
-import { useNavigate, Navigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useState } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import Message from "../components/Message";
 
 function Login() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [submitting, setSubmitting] = useState(false)
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const { user, login } = useAuth()
-  const navigate = useNavigate()
+  const { user, login } = useAuth();
+  const location = useLocation();
+  const from = location.state?.from || "/";
+  const notice = location.state?.notice;
 
-  // Already logged in? Go home.
-  if (user) return <Navigate to="/" />
+  const [showNotice, setShowNotice] = useState(true);
+
+  // Logged in (now or already)? Go back to where the user came from.
+  if (user) return <Navigate to={from} replace />;
 
   async function handleSubmit(e) {
-    e.preventDefault()
-    setError('')
+    e.preventDefault();
+    setError("");
 
     if (!email.trim() || !password) {
-      setError('Please enter both email and password')
-      return
+      setError("Please enter both email and password");
+      return;
     }
 
-    setSubmitting(true)
-    const data = await login(email.trim(), password)
-    setSubmitting(false)
+    setSubmitting(true);
+    const data = await login(email.trim(), password);
 
-    if (data.success) {
-      navigate('/')
-    } else {
-      setError(data.message)
+    if (!data.success) {
+      setError(data.message);
+      setSubmitting(false);
     }
+    // On success, `user` is now set and the redirect above takes us to `from`
   }
 
   return (
     <div className="form-card">
       <h1>Login</h1>
 
-      {error && <div className="error-box">{error}</div>}
+      {notice && showNotice && (
+        <Message type="info" onClose={() => setShowNotice(false)}>
+          {notice}
+        </Message>
+      )}
+      {error && (
+        <Message type="error" onClose={() => setError("")}>
+          {error}
+        </Message>
+      )}
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="email">Email</label>
@@ -60,11 +73,11 @@ function Login() {
         />
 
         <button type="submit" disabled={submitting}>
-          {submitting ? 'Logging in...' : 'Login'}
+          {submitting ? "Logging in..." : "Login"}
         </button>
       </form>
     </div>
-  )
+  );
 }
 
-export default Login
+export default Login;

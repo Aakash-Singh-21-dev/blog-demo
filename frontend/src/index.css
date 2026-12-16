@@ -226,3 +226,36 @@ h1 {
   border-radius: 6px;
   font-size: 14px;
 }
+
+.form-card input:disabled {
+  background: #eee;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.info-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: #e8f0fe;
+  color: #1a3d8f;
+  border: 1px solid #b9cdf5;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.hint {
+  color: #666;
+  font-size: 14px;
+}
+
+
+/* ---------- Fading messages ---------- */
+.error-box,
+.success-box,
+.info-box {
+  transition: opacity 0.5s ease;
+}
+
+.fade-out {
+  opacity: 0;
+}
