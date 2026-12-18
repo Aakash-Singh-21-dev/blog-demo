@@ -11,7 +11,7 @@ if ($id <= 0) {
 }
 
 try {
-    $stmt = $pdo->prepare("SELECT id, title, content, author, created_at FROM posts WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT id, title, excerpt, content, author, created_at FROM posts WHERE id = ?");
     $stmt->execute([$id]);
     $post = $stmt->fetch();
 } catch (PDOException $e) {

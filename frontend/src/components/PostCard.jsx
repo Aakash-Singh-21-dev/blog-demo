@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom'
 import { formatDate } from '../utils/formatDate'
+import FavouriteButton from './FavouriteButton'
 
 function PostCard({ post }) {
   return (
     <article className="post-card">
-      <h2>{post.title}</h2>
+      <div className="post-card-header">
+        <h2>{post.title}</h2>
+        <FavouriteButton post={post} />
+      </div>
       <p className="post-meta">
         By {post.author} · {formatDate(post.created_at)}
       </p>

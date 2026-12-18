@@ -40,3 +40,12 @@ INSERT INTO posts (title, excerpt, content, author) VALUES
  'A database stores your data in tables so it can be saved and found later.',
  'A database keeps information organized in tables made of rows and columns. SQL is the language used to add, read, update and delete that information. MySQL is one of the most popular databases.',
  'Aakash');
+
+ CREATE TABLE favourites (
+  user_id INT NOT NULL,
+  post_id INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, post_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+);

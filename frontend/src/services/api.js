@@ -49,3 +49,14 @@ export function register(name, email, password) {
     body: JSON.stringify({ name, email, password }),
   })
 }
+
+export function getFavourites() {
+  return request('get_favourites.php')
+}
+
+export function toggleFavourite(postId) {
+  return request('toggle_favourite.php', {
+    method: 'POST',
+    body: JSON.stringify({ post_id: postId }),
+  })
+}
