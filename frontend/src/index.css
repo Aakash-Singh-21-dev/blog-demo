@@ -259,3 +259,17 @@ h1 {
 .fade-out {
   opacity: 0;
 }
+
+/* Signup page button on login page */
+.form-switch {
+  text-align: center;
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.form-switch a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}

@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Contact from './pages/Contact'
 import PostDetail from './pages/PostDetail'
+import Signup from './pages/Signup'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/post/:id" element={<PostDetail />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
     </>
   )

@@ -1,5 +1,10 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { checkSession, login as apiLogin, logout as apiLogout } from '../services/api'
+import {
+  checkSession,
+  login as apiLogin,
+  logout as apiLogout,
+  register as apiRegister,
+} from '../services/api'
 
 const AuthContext = createContext(null)
 
@@ -26,8 +31,14 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
+  async function register(name, email, password) {
+  const data = await apiRegister(name, email, password)
+  if (data.success) setUser(data.user)
+  return data
+}
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, register }}>
       {children}
     </AuthContext.Provider>
   )

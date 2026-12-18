@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Message from "../components/Message";
 
@@ -76,6 +76,12 @@ function Login() {
           {submitting ? "Logging in..." : "Login"}
         </button>
       </form>
+      <p className="form-switch">
+        Don't have an account?{" "}
+        <Link to="/signup" state={location.state}>
+          Sign up
+        </Link>
+      </p>
     </div>
   );
 }

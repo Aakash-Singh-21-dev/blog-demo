@@ -42,3 +42,10 @@ export function submitFeedback(name, message) {
     body: JSON.stringify({ name, message }),
   })
 }
+
+export function register(name, email, password) {
+  return request('register.php', {
+    method: 'POST',
+    body: JSON.stringify({ name, email, password }),
+  })
+}
